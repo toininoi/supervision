@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Model-agnostic Python library for computer vision. Annotate, track, filter, and export detections from supported model outputs including RF-DETR, Roboflow Inference, Transformers, SAM, Detectron2, MMDetection, Ultralytics, and VLM parsers.">
+        <meta name="description" content="Model-agnostic Python library for computer vision. Annotate detections, key points, depth maps and masks, then count, filter, fuse, and export detections from supported model outputs including RF-DETR, Roboflow Inference, Transformers, SAM, Detectron2, MMDetection, Ultralytics, and VLM parsers; tracking comes from the external trackers package.">
       
       
         <meta name="author" content="Roboflow">
@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://supervision.roboflow.com/latest/deprecated/">
       
       
-        <link rel="prev" href="../changelog/">
+        <link rel="prev" href="../changelog/datasets_metrics/">
       
       
       
@@ -84,6 +84,10 @@
 
 
 
+
+
+
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -119,11 +123,11 @@
   "downloadUrl": "https://pypi.org/project/supervision",
   "codeRepository": "https://github.com/roboflow/supervision",
   "license": "https://github.com/roboflow/supervision/blob/develop/LICENSE.md",
-  "description": "Open-source Python library for computer vision: load datasets, draw detections, count objects in zones, and track across frames.",
+  "description": "Open-source Python library for computer vision: annotate detections, key points, depth maps and masks, count in zones and lines, filter and merge results, and evaluate models on your datasets.",
   "interactionStatistic": {
     "@type": "InteractionCounter",
     "interactionType": "https://schema.org/LikeAction",
-    "userInteractionCount": 49848
+    "userInteractionCount": 52229
   },
   "offers": {
     "@type": "Offer",
@@ -206,7 +210,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Supervision" />
 <meta property="og:title" content="Deprecated" />
-<meta property="og:description" content="Model-agnostic Python library for computer vision. Annotate, track, filter, and export detections from supported model outputs including RF-DETR, Roboflow Inference, Transformers, SAM, Detectron2, MMDetection, Ultralytics, and VLM parsers." />
+<meta property="og:description" content="Model-agnostic Python library for computer vision. Annotate detections, key points, depth maps and masks, then count, filter, fuse, and export detections from supported model outputs including RF-DETR, Roboflow Inference, Transformers, SAM, Detectron2, MMDetection, Ultralytics, and VLM parsers; tracking comes from the external trackers package." />
 <meta property="og:url" content="https://supervision.roboflow.com/latest/deprecated/" />
 <meta property="og:image" content="https://media.roboflow.com/open-source/supervision/rf-supervision-banner.png" />
 <meta property="og:image:alt" content="Supervision computer vision Python library by Roboflow" />
@@ -216,7 +220,7 @@
 <meta name="twitter:site" content="@roboflow" />
 <meta name="twitter:creator" content="@roboflow" />
 <meta name="twitter:title" content="Deprecated" />
-<meta name="twitter:description" content="Model-agnostic Python library for computer vision. Annotate, track, filter, and export detections from supported model outputs including RF-DETR, Roboflow Inference, Transformers, SAM, Detectron2, MMDetection, Ultralytics, and VLM parsers." />
+<meta name="twitter:description" content="Model-agnostic Python library for computer vision. Annotate detections, key points, depth maps and masks, then count, filter, fuse, and export detections from supported model outputs including RF-DETR, Roboflow Inference, Transformers, SAM, Detectron2, MMDetection, Ultralytics, and VLM parsers; tracking comes from the external trackers package." />
 <meta name="twitter:image" content="https://media.roboflow.com/open-source/supervision/rf-supervision-banner.png" />
 <meta name="twitter:image:alt" content="Supervision computer vision Python library by Roboflow" />
 <meta name="twitter:image:width" content="1200" />
@@ -523,7 +527,7 @@ APIs described here may change or may never ship in a release, so use the <a hre
     
     
       <li class="md-tabs__item">
-        <a href="../how_to/detect_and_annotate/" class="md-tabs__link">
+        <a href="../how_to/" class="md-tabs__link">
           
   
   
@@ -548,6 +552,25 @@ APIs described here may change or may never ship in a release, so use the <a hre
     
   
   Cookbooks
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../examples/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Examples
 
       </a>
     </li>
@@ -613,6 +636,15 @@ APIs described here may change or may never ship in a release, so use the <a hre
   
     
     
+      
+  
+  
+  
+    
+  
+  
+    
+    
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../changelog/" class="md-tabs__link">
           
@@ -622,6 +654,9 @@ APIs described here may change or may never ship in a release, so use the <a hre
 
         </a>
       </li>
+    
+  
+
     
   
 
@@ -918,14 +953,14 @@ APIs described here may change or may never ship in a release, so use the <a hre
   
   
     <li class="md-nav__item">
-      <a href="../how_to/detect_and_annotate/" class="md-nav__link">
+      <a href="../how_to/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Detect and Annotate
+    Overview
   
 
     
@@ -945,15 +980,65 @@ APIs described here may change or may never ship in a release, so use the <a hre
   
   
   
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
-      <a href="../how_to/save_detections/" class="md-nav__link">
+      <a href="../how_to/detect_and_annotate/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Save Detections
+    Detect and Annotate
   
 
     
@@ -1002,14 +1087,14 @@ APIs described here may change or may never ship in a release, so use the <a hre
   
   
     <li class="md-nav__item">
-      <a href="../how_to/fuse_detections/" class="md-nav__link">
+      <a href="../how_to/choose_annotators/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Fuse Detections
+    Choose Annotators
   
 
     
@@ -1058,6 +1143,120 @@ APIs described here may change or may never ship in a release, so use the <a hre
   
   
     <li class="md-nav__item">
+      <a href="../how_to/save_detections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Save Detections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video and Analytics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Video and Analytics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to/process_video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read and Write Frames
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../how_to/track_objects/" class="md-nav__link">
         
   
@@ -1065,63 +1264,7 @@ APIs described here may change or may never ship in a release, so use the <a hre
   <span class="md-ellipsis">
     
   
-    Track Objects on Video
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../how_to/process_datasets/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Process Datasets
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../how_to/benchmark_a_model/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Benchmark a Model
+    Track Objects
   
 
     
@@ -1170,6 +1313,120 @@ APIs described here may change or may never ship in a release, so use the <a hre
   
   
     <li class="md-nav__item">
+      <a href="../how_to/count_line_crossings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Count Line Crossings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segmentation and Geometry
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Segmentation and Geometry
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to/semantic_segmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Load Per-Pixel Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../how_to/use_compact_masks/" class="md-nav__link">
         
   
@@ -1198,14 +1455,184 @@ APIs described here may change or may never ship in a release, so use the <a hre
   
   
     <li class="md-nav__item">
-      <a href="../how_to/semantic_segmentation/" class="md-nav__link">
+      <a href="../how_to/oriented_boxes/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Load Semantic Segmentation
+    Use Oriented Boxes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to/convert_geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convert Masks and Polygons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to/fuse_detections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fuse Detections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other Model Outputs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Other Model Outputs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to/key_points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Draw Key Point Skeletons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to/measure_joint_angles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measure Joint Angles
   
 
     
@@ -1282,6 +1709,290 @@ APIs described here may change or may never ship in a release, so use the <a hre
   
   
     <li class="md-nav__item">
+      <a href="../how_to/vlm_output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parse VLM Responses
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data and Evaluation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data and Evaluation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to/process_datasets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process Datasets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to/benchmark_a_model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmark a Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to/metrics_beyond_map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compute More Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Customize and Migrate
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Customize and Migrate
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to/colors_and_palettes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choose Colors and Palettes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how_to/draw_and_image_utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Draw and Resize Images
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../how_to/opencv_migration/" class="md-nav__link">
         
   
@@ -1298,6 +2009,14 @@ APIs described here may change or may never ship in a release, so use the <a hre
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1343,6 +2062,33 @@ APIs described here may change or may never ship in a release, so use the <a hre
   
   
   
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -1355,10 +2101,10 @@ APIs described here may change or may never ship in a release, so use the <a hre
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
             
   
   
@@ -1376,8 +2122,8 @@ APIs described here may change or may never ship in a release, so use the <a hre
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1405,10 +2151,10 @@ APIs described here may change or may never ship in a release, so use the <a hre
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
         
           
-          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
             
   
   
@@ -1426,8 +2172,8 @@ APIs described here may change or may never ship in a release, so use the <a hre
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1736,10 +2482,10 @@ APIs described here may change or may never ship in a release, so use the <a hre
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
         
           
-          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
             
   
   
@@ -1757,8 +2503,8 @@ APIs described here may change or may never ship in a release, so use the <a hre
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1878,10 +2624,10 @@ APIs described here may change or may never ship in a release, so use the <a hre
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
         
           
-          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
             
   
   
@@ -1899,8 +2645,8 @@ APIs described here may change or may never ship in a release, so use the <a hre
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1992,10 +2738,10 @@ APIs described here may change or may never ship in a release, so use the <a hre
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
             
   
   
@@ -2013,8 +2759,8 @@ APIs described here may change or may never ship in a release, so use the <a hre
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2078,10 +2824,10 @@ APIs described here may change or may never ship in a release, so use the <a hre
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
         
           
-          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
             
   
   
@@ -2099,8 +2845,8 @@ APIs described here may change or may never ship in a release, so use the <a hre
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2276,10 +3022,10 @@ APIs described here may change or may never ship in a release, so use the <a hre
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_6" >
         
           
-          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_6" id="__nav_5_6_label" tabindex="0">
             
   
   
@@ -2297,8 +3043,8 @@ APIs described here may change or may never ship in a release, so use the <a hre
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_6">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2362,10 +3108,10 @@ APIs described here may change or may never ship in a release, so use the <a hre
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_7" >
         
           
-          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_7" id="__nav_5_7_label" tabindex="0">
             
   
   
@@ -2383,8 +3129,8 @@ APIs described here may change or may never ship in a release, so use the <a hre
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2672,10 +3418,10 @@ APIs described here may change or may never ship in a release, so use the <a hre
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_8" >
         
           
-          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_5_8" id="__nav_5_8_label" tabindex="0">
             
   
   
@@ -2693,8 +3439,8 @@ APIs described here may change or may never ship in a release, so use the <a hre
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_8">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3038,10 +3784,10 @@ APIs described here may change or may never ship in a release, so use the <a hre
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
             
   
   
@@ -3059,8 +3805,8 @@ APIs described here may change or may never ship in a release, so use the <a hre
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3240,10 +3986,10 @@ APIs described here may change or may never ship in a release, so use the <a hre
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -3261,12 +4007,62 @@ APIs described here may change or may never ship in a release, so use the <a hre
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
     Releases
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Changelog
   
 
           </label>
@@ -3286,7 +4082,7 @@ APIs described here may change or may never ship in a release, so use the <a hre
   <span class="md-ellipsis">
     
   
-    Changelog
+    Overview
   
 
     
@@ -3295,6 +4091,154 @@ APIs described here may change or may never ship in a release, so use the <a hre
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/detections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/masks_key_points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Masks and Key Points
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/annotators/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Annotators
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/video_io/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Video and Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/datasets_metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datasets and Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -3496,11 +4440,22 @@ APIs described here may change or may never ship in a release, so use the <a hre
 <h1 id="deprecated">Deprecated<a class="headerlink" href="#deprecated" title="Permanent link">&para;</a></h1>
 <p>These features are phased out due to better alternatives or potential issues in future versions. Deprecated functionalities are typically supported for multiple subsequent releases, providing time for users to transition to updated methods.</p>
 <ul>
-<li><code>sv.box_non_max_suppression</code>, <code>sv.mask_non_max_suppression</code>, <code>sv.oriented_box_non_max_suppression</code>, <code>sv.box_soft_non_max_suppression</code>, <code>sv.mask_soft_non_max_suppression</code>, <code>sv.oriented_box_soft_non_max_suppression</code> and <code>sv.box_weighted_box_fusion</code> are deprecated in <code>supervision-0.33.0</code> and will be removed in <code>supervision-0.36.0</code>. Use <code>sv.Detections.with_nms</code>, <code>with_soft_nms</code> or <code>with_fusion</code>. For five-column predictions, omit <code>class_id</code> and pass <code>class_agnostic=True</code>. Pass the original <code>overlap_metric</code> explicitly. Use <code>overlap_on="mask"</code> for mask suppression or <code>overlap_on="box"</code> for box or oriented-box suppression. Fusion supports axis-aligned boxes, oriented boxes and masks. Use <code>overlap_on="mask"</code> (the default for detections with masks) to fuse by mask overlap, or <code>overlap_on="box"</code> to fuse axis-aligned detections by their boxes and unite their masks. Detections carrying both masks and oriented boxes are unsupported by fusion. To fuse the predictions of several models, use <code>sv.Detections.fuse(model_a, model_b)</code>, or pass <code>sources</code> and <code>num_models</code> to <code>with_fusion</code> so that each model contributes at most one detection to a cluster; <code>source_weights</code> weights the models. Pass <code>box_weights="uniform"</code> to average the members equally when no source weights are set. Changing weights can change which detections join a cluster. To retain the surviving row indices, set <code>detections.data["index"] = np.arange(len(detections))</code> before <code>with_nms</code> and read <code>data["index"]</code> afterwards. To retrieve all decayed Soft-NMS scores, pass <code>score_threshold=None</code> and read the returned <code>confidence</code>. <code>sv.box_non_max_merge</code>, <code>sv.mask_non_max_merge</code> and <code>sv.oriented_box_non_max_merge</code> stay: they are the public way to get merge groups.</li>
+<li>Without OpenCV, writing boolean images as 0 and 1 through <code>sv.ImageSink.save_image</code> or exporting them from memory through <code>sv.ClassificationDataset.as_folder_structure</code> is deprecated in <code>0.34.0</code>. From <code>0.37.0</code>, they will be written as 0 and 255. Pass <code>array.astype(np.uint8)</code> to keep 0 and 1 or <code>array.astype(np.uint8) * 255</code> to use 0 and 255 now.</li>
+<li>Receiving Pillow tiles in an <code>sv.InferenceSlicer</code> callback is deprecated in <code>0.34.0</code>. From <code>0.37.0</code>, single and batched callbacks will receive NumPy tiles for Pillow inputs, with BGR channels for color images. Pass <code>sv.pillow_to_cv2(image)</code> to the slicer to opt in now.</li>
+<li>Passing booleans or tuples containing floats or booleans as <code>slice_wh</code> or <code>overlap_wh</code> to <code>sv.InferenceSlicer</code> is deprecated in <code>0.34.0</code> and will raise <code>ValueError</code> in <code>0.37.0</code>. Until then, validation and tile positions use the original values. Choose integer pixel counts explicitly, as rounding can change the tile grid and box coordinates.</li>
+<li>Letting <code>class_id</code> affect the dtype of fused <code>xyxy</code> and <code>confidence</code> in <code>sv.Detections.with_fusion</code> and <code>sv.Detections.fuse</code> is deprecated in <code>0.34.0</code>. From <code>0.37.0</code>, only <code>xyxy</code> and <code>confidence</code> will determine the dtype, with a minimum of <code>float32</code>. Rounding close scores to <code>float32</code> can also change the order returned by <code>sv.Detections.fusion_groups</code>. To keep <code>float64</code>, pass both <code>xyxy</code> and <code>confidence</code> as <code>float64</code>. To get <code>float32</code> now with <code>float32</code> inputs, cast <code>class_id</code> to <code>int16</code> if all IDs fit.</li>
+<li>Passing an <code>iou_threshold</code> outside <code>[0, 1]</code> to <code>sv.InferenceSlicer</code> is deprecated in <code>0.34.0</code> and will raise <code>ValueError</code> at construction in <code>0.37.0</code>. Currently the error occurs only when filtering non-empty detections. Use a threshold between 0 and 1 inclusive.</li>
+<li>Passing a Python boolean as a dimension in <code>resolution_wh</code> or <code>input_wh</code> is deprecated in <code>0.34.0</code> and will raise <code>ValueError</code> in <code>0.37.0</code>. Use positive integers, replacing <code>True</code> with <code>1</code>. A dimension of <code>False</code> already fails the positive size check.</li>
+<li>Indexing <code>sv.CompactMask</code> with a nonempty boolean mask whose length differs from the row count is deprecated in <code>0.34.0</code> and will raise <code>IndexError</code> in <code>0.37.0</code>. An empty boolean mask selects no rows without warning. Indexing <code>sv.Detections</code> or <code>sv.CompactMask</code> with a Python boolean, or <code>sv.KeyPoints</code> rows with a boolean scalar or zero-dimensional boolean array, is deprecated in <code>0.34.0</code> and will raise <code>TypeError</code> in <code>0.37.0</code>. Use integer row indices or a one-dimensional mask with one boolean per row.</li>
+<li>Passing non-finite vertices to <code>sv.polygon_to_mask</code> is deprecated in <code>supervision-0.34.0</code> and will raise <code>ValueError</code> from <code>supervision-0.37.0</code>. Remove or replace NaN and infinite coordinates before calling it.</li>
+<li><code>sv.box_non_max_suppression</code>, <code>sv.mask_non_max_suppression</code>, <code>sv.oriented_box_non_max_suppression</code>, <code>sv.box_soft_non_max_suppression</code>, <code>sv.mask_soft_non_max_suppression</code>, <code>sv.oriented_box_soft_non_max_suppression</code> and <code>sv.box_weighted_box_fusion</code> are deprecated in <code>supervision-0.33.0</code> and will be removed in <code>supervision-0.36.0</code>. Use <code>sv.Detections.with_nms</code>, <code>with_soft_nms</code> or <code>with_fusion</code>. For five-column predictions, omit <code>class_id</code> and pass <code>class_agnostic=True</code>. Pass the original <code>overlap_metric</code> explicitly. When replacing <code>sv.box_weighted_box_fusion</code>, also pass its <code>iou_threshold</code> as <code>threshold</code> and keep its <code>num_models</code>; if the detections carry masks, pass <code>overlap_on="box"</code> to keep matching by boxes. Use <code>overlap_on="mask"</code> for mask suppression or <code>overlap_on="box"</code> for box or oriented-box suppression. <code>overlap_on="box"</code> measures rotated boxes whenever <code>data["xyxyxyxy"]</code> is present; to keep the axis-aligned overlap of the <code>box_*</code> functions, run the method on a <code>sv.Detections</code> built without that field and select the surviving rows from the original by index. Fusion supports axis-aligned boxes, oriented boxes and masks. Use <code>overlap_on="mask"</code> (the default for detections with masks) to fuse by mask overlap, or <code>overlap_on="box"</code> to fuse axis-aligned detections by their boxes and unite their masks. Detections carrying both masks and oriented boxes are unsupported by fusion. To fuse the predictions of several models, use <code>sv.Detections.fuse(model_a, model_b)</code>, or pass <code>sources</code> and <code>num_models</code> to <code>with_fusion</code> so that each model contributes at most one detection to a cluster; <code>source_weights</code> weights the models. Pass <code>box_weights="uniform"</code> to average the members equally when no source weights are set. Changing weights can change which detections join a cluster. To retain the surviving row indices, set <code>detections.data["index"] = np.arange(len(detections))</code> before <code>with_nms</code> and read <code>data["index"]</code> afterwards. To retrieve all decayed Soft-NMS scores, pass <code>score_threshold=None</code> and read the returned <code>confidence</code>. <code>sv.box_non_max_merge</code>, <code>sv.mask_non_max_merge</code> and <code>sv.oriented_box_non_max_merge</code> stay: they are the public way to get merge groups.</li>
+<li>Parsing an <code>oriented-object-detection</code> response without <code>class_heading</code> in <code>sv.Detections.from_inference</code> is deprecated in <code>supervision-0.33.0</code> and will be removed in <code>supervision-0.36.0</code>. Such a response is parsed as ordinary detections, without ordered corners or headings. For native oriented boxes, provide a <code>class_heading</code> mapping from class names to booleans and include <code>class</code>, <code>class_id</code>, <code>confidence</code>, <code>obb</code>, a matching boolean <code>heading</code>, and a non-empty string <code>detection_id</code> in every prediction. Each <code>obb</code> contains <code>[center_x, center_y, width, height, angle]</code>, with angle in radians and positive width and height.</li>
+<li>Parsing an <code>oriented-object-detection</code> response carrying <code>class_heading</code> that fails native validation in <code>sv.Detections.from_inference</code> is deprecated in <code>supervision-0.33.0</code> and will raise <code>ValueError</code> from <code>supervision-0.36.0</code>. Unless <code>supervision-0.33.0</code> loaded it as native oriented boxes, as the next item describes, such a response is currently parsed as ordinary detections, without ordered corners or headings. A prediction without finite <code>x</code>, <code>y</code>, <code>width</code> and <code>height</code> takes the bounds of its <code>obb</code> when that <code>obb</code> is usable; otherwise the row is parsed as before and fails when the ordinary parser cannot read it, for example with <code>KeyError</code>. An <code>obb</code> is usable when it holds five finite numbers with positive width and height whose corners stay within the float range.</li>
+<li>Values in a native <code>oriented-object-detection</code> response that native validation rejects but <code>supervision-0.33.0</code> converted are deprecated in <code>supervision-0.33.1</code> in <code>sv.Detections.from_inference</code> and will raise <code>ValueError</code> from <code>supervision-0.36.0</code>. They include numeric strings, booleans and non-NumPy numbers such as <code>decimal.Decimal</code> in <code>obb</code> or <code>confidence</code>, a nested <code>obb</code> such as <code>[[cx, cy, w, h, theta]]</code>, and fractional, integer-string, boolean or <code>decimal.Decimal</code> <code>tracker_id</code> values when every prediction has one. Such a response is still parsed as native oriented boxes, with the values <code>supervision-0.33.0</code> gave and a warning. Send plain numbers, a flat <code>obb</code> of five numbers and integral IDs.</li>
+<li>Passing NaN confidence scores to <code>sv.Detections.with_nms</code>, <code>with_soft_nms</code>, <code>with_nmm</code>, or the corresponding NMS, Soft-NMS and NMM array functions in <code>supervision.detection.overlap.nms</code> is deprecated and emits a warning as of <code>supervision-0.33.0</code>. From <code>supervision-0.36.0</code>, these APIs will raise <code>ValueError</code> for NaN confidence scores. Remove or replace NaN scores before calling them.</li>
 <li>Importing from <code>supervision.detection.utils.iou_and_nms</code> is deprecated in <code>supervision-0.33.0</code> and will be removed in <code>supervision-0.36.0</code>. Import the IoU functions and overlap enums from <code>supervision.detection.overlap.iou</code>, and the suppression, merge and fusion functions from <code>supervision.detection.overlap.nms</code>. Names exported from the top-level <code>supervision</code> package are not affected.</li>
-<li>The detection modules moved into theme packages. Importing from the old paths is deprecated in <code>supervision-0.33.0</code> and will be removed in <code>supervision-0.36.0</code>; <a href="#moved-detection-modules">Moved detection modules</a> shows where each one went. Legacy modules warn when a name is read from them and return the same objects as their new paths. Names exported from the top-level <code>supervision</code> package are not affected.</li>
+<li>The detection modules moved into theme packages. Importing from the old paths is deprecated in <code>supervision-0.33.0</code> and will be removed in <code>supervision-0.36.0</code>; <a href="#moved-detection-modules">Moved detection modules</a> shows where each one went. Legacy modules warn when a name is read from them and return the same objects as their new paths. Names exported from the top-level <code>supervision</code> package are not affected. The logger for CSV sink schema warnings and cleanup errors moved from <code>supervision.detection.tools.csv_sink</code> to <code>supervision.io.csv_sink</code>, including when the sink is imported through the legacy path. The JSON sink logger moved likewise, from <code>supervision.detection.tools.json_sink</code> to <code>supervision.io.json_sink</code>, and the connector messages of <code>supervision.detection.utils.internal</code> now log under <code>supervision.detection.inference.adapters</code>. Attach handlers to the new logger names.</li>
 <li>The <code>supervision.draw.base</code> and <code>supervision.draw.utils</code> modules and the image, video, file, conversion, notebook and window modules of <code>supervision.utils</code> moved into the <code>supervision.image</code>, <code>supervision.video</code>, <code>supervision.draw</code> and <code>supervision.io</code> packages. Importing from the old paths is deprecated in <code>supervision-0.33.0</code> and will be removed in <code>supervision-0.36.0</code>; <a href="#moved-image-video-drawing-and-io-modules">Moved image, video, drawing and io modules</a> shows where each one went. Legacy modules warn when a name is read from them and return the same objects as their new paths. Names exported from the top-level <code>supervision</code> package are not affected.</li>
-<li>Passing <code>overlap_metric</code> or <code>mask_dimension</code> positionally to <a href="https://supervision.roboflow.com/latest/detection/utils/iou_and_nms/#supervision.detection.overlap.nms.mask_non_max_merge"><code>sv.mask_non_max_merge</code></a> is deprecated in <code>supervision-0.30.0</code> and will be removed in <code>supervision-0.33.0</code>. Pass both by keyword instead.</li>
 <li>Passing a <code>list[sv.Color]</code> as <code>color</code> or <code>text_color</code> to <code>sv.VertexLabelAnnotator</code> is deprecated in <code>supervision-0.32.0</code> and will be removed in <code>supervision-0.35.0</code>. Pass a single <code>sv.Color</code>, or a <code>sv.ColorPalette</code> together with <code>color_lookup=sv.ColorLookup.KEYPOINT</code>.</li>
 <li><code>resolve_color</code>, <code>resolve_color_idx</code>, and <code>get_color_by_index</code> in <code>supervision.annotators.utils</code> are deprecated in <code>supervision-0.32.0</code> and will be removed in <code>supervision-0.35.0</code>. <code>resolve_color</code> is also still importable from <code>supervision.annotators.core</code>; that copy is deprecated in <code>supervision-0.32.0</code> too and will be removed in <code>supervision-0.35.0</code>. Pass a <code>sv.ColorPalette</code> with <code>color_lookup</code> to the annotators instead.</li>
 <li><code>load_coco_annotations</code> imported from <code>supervision.dataset.core</code> and <code>get_detection_size_category</code> imported from <code>supervision.metrics.mean_average_recall</code> are deprecated in <code>supervision-0.32.0</code> and will be removed in <code>supervision-0.35.0</code>. Import them from <code>supervision.dataset.formats.coco</code> and <code>supervision.metrics.utils.object_size</code>.</li>
@@ -3586,10 +4541,11 @@ APIs described here may change or may never ship in a release, so use the <a hre
 </tr>
 <tr>
 <td><code>detection.utils.internal</code></td>
-<td>split: connector helpers in <code>detection.inference.adapters</code>, merge and data helpers in <code>detection._data</code>, <code>cross_product</code> in <code>detection.zones.line_zone</code></td>
+<td>split: connector helpers in <code>detection.inference.adapters</code>, merge and data helpers are now internal with no public replacement, <code>cross_product</code> in <code>detection.zones.line_zone</code></td>
 </tr>
 </tbody>
 </table>
+<p>The legacy module paths let 0.33.0 resolve moved objects such as <code>sv.VLM</code> when loading older pickles. Pickles that reference a new path such as <code>supervision.detection.inference.vlm</code> require 0.33.0 or later.</p>
 <h3 id="moved-image-video-drawing-and-io-modules">Moved image, video, drawing and io modules<a class="headerlink" href="#moved-image-video-drawing-and-io-modules" title="Permanent link">&para;</a></h3>
 <p>Deprecated in <code>supervision-0.33.0</code>, removed in <code>supervision-0.36.0</code>. Module paths are relative to <code>supervision</code>. <code>draw.color</code> stays where it is.</p>
 <table>
@@ -3618,7 +4574,7 @@ APIs described here may change or may never ship in a release, so use the <a hre
 </tr>
 <tr>
 <td><code>utils.image</code></td>
-<td>split: pixel operations in <code>image.ops</code>, <code>ImageSink</code> in <code>image.sink</code>, <code>load_image_from_url</code> in <code>image.url</code></td>
+<td>split: pixel operations in <code>image.ops</code>, <code>ImageSink</code> in <code>image.sink</code>, <code>load_image_from_url</code> and <code>DEFAULT_IMAGE_URL_CACHE_DIR</code> in <code>image.url</code></td>
 </tr>
 <tr>
 <td><code>utils.image_window</code></td>
@@ -3634,7 +4590,13 @@ APIs described here may change or may never ship in a release, so use the <a hre
 </tr>
 </tbody>
 </table>
+<p>The legacy module paths let 0.33.0 load <code>sv.VideoInfo</code> pickles written by older releases. Pickles written by 0.33.0 reference new paths such as <code>supervision.video.info</code> and <code>supervision.video.fps</code> and require 0.33.0 or later.</p>
 <h1 id="removed">Removed<a class="headerlink" href="#removed" title="Permanent link">&para;</a></h1>
+<h3 id="0330">0.33.0<a class="headerlink" href="#0330" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The <code>mask_dimension</code> argument of <code>sv.mask_non_max_merge</code> was removed as of <code>supervision-0.33.0</code>, and <code>overlap_metric</code> is now keyword-only. Pass <code>overlap_metric</code> by keyword and drop <code>mask_dimension</code>.</li>
+<li>Constructing <code>sv.DetectionDataset</code> with <code>images</code> as a <code>Dict[str, np.ndarray]</code> was removed as of <code>supervision-0.33.0</code> and raises <code>TypeError</code>. Pass a list of image paths <code>List[str]</code> instead.</li>
+</ul>
 <h3 id="0320">0.32.0<a class="headerlink" href="#0320" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>KeyPoints.confidence</code> and the <code>confidence</code> argument of <code>KeyPoints()</code> were removed as of <code>supervision-0.32.0</code>. Use <code>KeyPoints.keypoint_confidence</code> instead.</li>
@@ -3650,7 +4612,7 @@ APIs described here may change or may never ship in a release, so use the <a hre
 <li><code>ensure_cv2_image_for_annotation</code>, <code>ensure_pil_image_for_annotation</code>, and <code>ensure_cv2_image_for_processing</code> in <code>supervision.utils.conversion</code> were removed as of <code>supervision-0.31.0</code>.</li>
 <li>The keypoint validation utilities <code>validate_keypoint_confidence</code> and <code>validate_keypoints_fields</code> in <code>supervision.validators</code> were removed as of <code>supervision-0.31.0</code>.</li>
 <li>The <code>normalized_xyxy</code> argument of <a href="https://supervision.roboflow.com/latest/detection/utils/boxes/#supervision.detection.shapes.boxes.denormalize_boxes"><code>sv.denormalize_boxes</code></a> was removed as of <code>supervision-0.31.0</code>. Use <code>xyxy</code> instead.</li>
-<li>The <code>supervision.dataset.utils</code> import path for <code>sv.rle_to_mask</code> and <code>sv.mask_to_rle</code> was removed as of <code>supervision-0.31.0</code>. Import from <code>supervision.detection.shapes.converters</code> (or top-level <code>sv.rle_to_mask</code>/<code>sv.mask_to_rle</code>) instead.</li>
+<li>The <code>supervision.dataset.utils</code> import path for <code>sv.rle_to_mask</code> and <code>sv.mask_to_rle</code> was removed as of <code>supervision-0.31.0</code>. Import the top-level <code>sv.rle_to_mask</code>/<code>sv.mask_to_rle</code> instead.</li>
 <li><code>sv.LMM</code> was removed as of <code>supervision-0.31.0</code>. Use <code>sv.VLM</code> instead.</li>
 <li><a href="https://supervision.roboflow.com/latest/detection/core/#supervision.detection.core.Detections.from_vlm"><code>sv.Detections.from_lmm</code></a> was removed as of <code>supervision-0.31.0</code>. Use <code>sv.Detections.from_vlm</code> instead.</li>
 <li>The legacy <code>MeanAveragePrecision</code> class in <code>supervision.metrics.detection</code> was removed as of <code>supervision-0.31.0</code>. Use <code>supervision.metrics.mean_average_precision.MeanAveragePrecision</code> (<code>sv.metrics.MeanAveragePrecision</code>) instead, which matches <code>pycocotools</code>.</li>
@@ -3658,11 +4620,11 @@ APIs described here may change or may never ship in a release, so use the <a hre
 <h3 id="0270">0.27.0<a class="headerlink" href="#0270" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>overlap_ratio_wh</code> parameter in <a href="https://supervision.roboflow.com/latest/detection/tools/inference_slicer/"><code>sv.InferenceSlicer</code></a> has been removed. Use the pixel-based <code>overlap_wh</code> parameter instead.</li>
-<li><code>overlap_filter_strategy</code> parameter in <a href="https://supervision.roboflow.com/latest/detection/tools/inference_slicer/"><code>sv.InferenceSlicer</code></a> has been removed. Use <code>overlap_strategy</code> instead.</li>
+<li><code>overlap_filter_strategy</code> parameter in <a href="https://supervision.roboflow.com/latest/detection/tools/inference_slicer/"><code>sv.InferenceSlicer</code></a> has been removed. Use <code>overlap_filter</code> instead.</li>
 </ul>
 <h3 id="0260">0.26.0<a class="headerlink" href="#0260" title="Permanent link">&para;</a></h3>
 <ul>
-<li>The <code>sv.DetectionDataset.images</code> property has been removed in <code>supervision-0.26.0</code>. Please loop over images with <code>for path, image, annotation in dataset:</code>, as that does not require loading all images into memory. Also, constructing <code>sv.DetectionDataset</code> with parameter <code>images</code> as <code>Dict[str, np.ndarray]</code> is deprecated and has been removed in <code>supervision-0.26.0</code>. Please pass a list of paths <code>List[str]</code> instead.</li>
+<li>The <code>sv.DetectionDataset.images</code> property has been removed in <code>supervision-0.26.0</code>. Please loop over images with <code>for path, image, annotation in dataset:</code>, as that does not require loading all images into memory.</li>
 <li>The name <code>sv.BoundingBoxAnnotator</code> is deprecated and has been removed in <code>supervision-0.26.0</code>. It has been renamed to <a href="https://supervision.roboflow.com/0.22.0/detection/annotators/#supervision.annotators.core.BoxAnnotator"><code>sv.BoxAnnotator</code></a>.</li>
 </ul>
 <h3 id="0240">0.24.0<a class="headerlink" href="#0240" title="Permanent link">&para;</a></h3>
@@ -3709,7 +4671,7 @@ APIs described here may change or may never ship in a release, so use the <a hre
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 11:30:33 UTC">December 3, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 16, 2026 12:26:06 UTC">December 16, 2026</span>
   </span>
 
     
